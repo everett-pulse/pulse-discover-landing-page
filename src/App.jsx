@@ -9,6 +9,8 @@ import {
   HeroPhone,
 } from './phones.jsx';
 
+const LOGO_SRC = `${import.meta.env.BASE_URL}pulse-id-logo.svg`;
+
 const HEADLINE = {
   head: ['Turning\ncheckout confirmation\ninto ', 'new revenue', ' for merchants.'],
   accentIdx: 1,
@@ -31,7 +33,7 @@ function Nav() {
     <nav className={'nav' + (scrolled ? ' is-scrolled' : '')}>
       <div className="container nav-row">
         <div className="nav-brand">
-          <img src="/pulse-id-logo.svg" alt="Pulse iD" />
+          <img src={LOGO_SRC} alt="Pulse iD" />
           <span className="divider"></span>
           <span className="product-name">Discover</span>
         </div>
@@ -725,7 +727,7 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-row">
         <div className="brand-line">
-          <img src="/pulse-id-logo.svg" alt="Pulse iD" />
+          <img src={LOGO_SRC} alt="Pulse iD" />
           <span>© Pulse iD · pulseid.com / discover</span>
         </div>
         <div className="links">
