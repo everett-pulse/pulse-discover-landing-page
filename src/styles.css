@@ -1321,6 +1321,15 @@ button { font-family: inherit; cursor: pointer; border: 0; }
   text-align: center;
   line-height: var(--lh-relaxed);
 }
+.form-error {
+  font-size: var(--fs-small);
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  line-height: var(--lh-relaxed);
+}
 .booking-success {
   flex: 1;
   display: flex;

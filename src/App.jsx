@@ -9,12 +9,13 @@ import {
   HeroPhone,
 } from './phones.jsx';
 import logoUrl from './assets/pulse-id-logo.svg?url';
+import { submitBooking } from './submitBooking.js';
 
 const HEADLINE = {
   head: ['Turning\ncheckout confirmation\ninto ', 'new revenue', ' for merchants.'],
   accentIdx: 1,
   sub:
-    'Pulse Discover surfaces advertiser-funded offers at the post-purchase moment — without lifting a finger. You earn revenue on every redemption, your customers get something genuinely useful.',
+    'Pulse Discover highlights partner offers on your confirmation page. Every redemption earns you no-cost revenue and your customers an unexpected reward.',
 };
 
 function WaveDivider() {
@@ -135,8 +136,7 @@ function Opportunity() {
             Don't stop now.
           </h2>
           <p className="section-sub">
-            Ecommerce merchants optimise for bounce, basket, conversion but not for what happens after the order. The
-            customer is still engaged. The traffic is free. And it's usually worth nothing
+          You've optimised your homepage, your product pages, and your checkout. But when your customer hits confirm it all stops. Your most engaged moment, earning nothing (until now).
           </p>
         </div>
         <div className="stat-grid">
@@ -167,9 +167,9 @@ function Opportunity() {
               <span className="unit">$</span>0
             </div>
             <div className="stat-label">
-              earned from this surface
+            earned from this page
               <br />
-              at most ecommerce sites
+              by most businesses like yours
             </div>
             <div className="stat-foot">A fully-paid placement, sold for nothing today.</div>
           </div>
@@ -274,7 +274,7 @@ function Pillars() {
     {
       n: '03',
       title: 'You keep control',
-      body: 'Approve categories, block competitors, set frequency caps. Your brand, your rules — we just power the placement.',
+      body: 'Approve categories, block competitors, set frequency caps. Matched to what your customer just bought, the nature of your store, and the brands most likely to resonate - and convert.',
     },
     {
       n: '04',
@@ -318,7 +318,7 @@ function Commercial() {
   const items = [
     {
       label: 'Revenue retention',
-      figure: '80–85%',
+      figure: '50% or more',
       body: 'of every advertiser bounty. Paid monthly with detailed attribution by offer and category.',
     },
     {
@@ -509,15 +509,41 @@ function Booking() {
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', company: '', type: 'merchant', category: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
 
   const slots = selectedDate ? SLOTS_BY_WEEKDAY[selectedDate.getDay()] || [] : [];
 
   const canSubmit = selectedDate && selectedSlot && form.name && form.email && form.company && form.type && form.category;
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    if (!canSubmit) return;
-    setSubmitted(true);
+    if (!canSubmit || submitting) return;
+    setSubmitError(null);
+    setSubmitting(true);
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const slotDate = new Date(selectedDate);
+      const [h, m] = String(selectedSlot).split(':').map(Number);
+      slotDate.setHours(h, m || 0, 0, 0);
+      await submitBooking({
+        name: form.name,
+        email: form.email,
+        company: form.company,
+        attendeeType: form.type,
+        category: form.category,
+        timezone: tz,
+        slotLabel: selectedSlot,
+        slotStartISO: slotDate.toISOString(),
+        durationMinutes: 30,
+        hostEmail: 'everett@pulseid.com',
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err?.message || 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function handleDateSelect(d) {
@@ -699,9 +725,14 @@ function Booking() {
                   </select>
                 </div>
 
-                <button type="submit" className="btn btn-primary form-submit" disabled={!canSubmit}>
-                  Confirm booking
-                  <svg className="btn-arrow" viewBox="0 0 24 24" fill="none">
+                {submitError && (
+                  <div className="form-error" role="alert">
+                    {submitError}
+                  </div>
+                )}
+                <button type="submit" className="btn btn-primary form-submit" disabled={!canSubmit || submitting}>
+                  {submitting ? 'Sending…' : 'Confirm booking'}
+                  <svg className="btn-arrow" viewBox="0 0 24 24" fill="none" aria-hidden>
                     <path
                       d="M5 12h14M13 5l7 7-7 7"
                       stroke="currentColor"
