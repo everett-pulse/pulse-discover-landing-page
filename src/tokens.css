@@ -1,0 +1,234 @@
+/* ==========================================================================
+   Pulse iD — Colors & Typography Tokens
+   Source: SumitAIWorkBrain/01 - Pulse iD Core/Pulse_iD_Brand_Guidelines.md
+   + Figma Brand Guidelines PDF
+   ========================================================================== */
+
+/* Fonts: Plus Jakarta Sans loaded from Google Fonts in index.html */
+
+:root {
+  /* ---------- Brand color palette ---------- */
+  /* Orange — primary accent: CTA, emphasis, value props, section anchors */
+  --pid-orange-50:  #FCDEC2;
+  --pid-orange-100: #FFDCBC;
+  --pid-orange-200: #FFC188;
+  --pid-orange-300: #FFA653;   /* support orange */
+  --pid-orange-400: #E9B382;
+  --pid-orange:     #FF8C23;   /* PRIMARY brand color */
+
+  /* Purple — engagement: personalization, gamification, journeys */
+  --pid-purple-50:  #DDBAFF;
+  --pid-purple-100: #D0A8F8;
+  --pid-purple-200: #C48AFF;
+  --pid-purple-300: #AB7ADD;
+  --pid-purple-400: #AA55FF;   /* support purple */
+  --pid-purple:     #7F32CE;
+
+  /* Blue / Lavender — platform, technology, intelligence */
+  --pid-blue-50:  #BDBEFF;
+  --pid-blue-100: #B5B9FF;
+  --pid-blue-200: #9A9BFF;
+  --pid-blue-300: #8A8FE8;
+  --pid-blue-400: #616AFD;     /* support blue */
+  --pid-blue:     #494CFE;
+
+  /* Neutrals */
+  --pid-white:    #FFFFFF;
+  --pid-neutral-50:  #FBFBFB;
+  --pid-neutral-100: #F6F6F6;
+  --pid-neutral-200: #F1F1F1;
+  --pid-neutral-300: #E6E6E6;  /* derived — borders / hairlines */
+  --pid-neutral-400: #B7B7B7;
+  --pid-neutral-500: #8A8A8A;  /* derived */
+  --pid-neutral-600: #505050;
+  --pid-neutral-900: #1B1B1B;
+
+  /* ---------- Semantic foreground / background ---------- */
+  --bg:       var(--pid-white);
+  --bg-soft:  var(--pid-neutral-50);
+  --bg-muted: var(--pid-neutral-200);
+  --bg-card:  var(--pid-white);
+
+  --fg:       var(--pid-neutral-900);   /* primary text */
+  --fg-muted: var(--pid-neutral-600);   /* secondary text */
+  --fg-faint: var(--pid-neutral-400);   /* captions, metadata */
+  --fg-on-accent: var(--pid-white);
+
+  --border:        var(--pid-neutral-300);
+  --border-strong: var(--pid-neutral-400);
+
+  --accent:       var(--pid-orange);
+  --accent-soft:  var(--pid-orange-50);
+  --accent-hover: #E87B14;     /* derived darker */
+  --accent-press: #C9690F;     /* derived darker */
+
+  --secondary:      var(--pid-purple);
+  --secondary-soft: var(--pid-purple-100);
+  --tertiary:       var(--pid-blue);
+  --tertiary-soft:  var(--pid-blue-50);
+
+  --success: #1F9D55;          /* derived — not in brand spec */
+  --warning: #E0A11B;
+  --danger:  #D7263D;
+
+  /* ---------- Gradients (controlled, premium) ---------- */
+  --grad-orange-purple: linear-gradient(135deg, var(--pid-orange) 0%, var(--pid-purple) 100%);
+  --grad-purple-blue:   linear-gradient(135deg, var(--pid-purple) 0%, var(--pid-blue) 100%);
+  --grad-orange-peach:  linear-gradient(135deg, var(--pid-orange) 0%, var(--pid-orange-50) 100%);
+  --grad-soft-bg:       linear-gradient(135deg, #FFF7EF 0%, #FFFFFF 50%, #F1ECFB 100%);
+
+  /* ---------- Typography ---------- */
+  --font-sans:    "Plus Jakarta Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extra:    800;
+
+  /* Type scale — presentation-friendly, also fine for product UI */
+  --fs-display:  64px;   /* hero / cover headline */
+  --fs-h1:       48px;
+  --fs-h2:       36px;
+  --fs-h3:       28px;
+  --fs-h4:       22px;
+  --fs-h5:       18px;
+  --fs-lead:     20px;
+  --fs-body:     16px;
+  --fs-small:    14px;
+  --fs-caption:  12px;
+  --fs-overline: 11px;
+
+  --lh-tight:   1.10;
+  --lh-snug:    1.25;
+  --lh-normal:  1.45;
+  --lh-relaxed: 1.6;
+
+  --tracking-tight:    -0.02em;
+  --tracking-normal:    0;
+  --tracking-wide:     0.02em;
+  --tracking-overline: 0.12em;
+
+  /* ---------- Spacing scale (4px base) ---------- */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------- Radii — circular visual language ---------- */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-2xl:  32px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ---------- Shadows — soft, premium, never heavy ---------- */
+  --shadow-xs:    0 1px 2px rgba(27,27,27,0.04);
+  --shadow-sm:    0 2px 4px rgba(27,27,27,0.05), 0 1px 2px rgba(27,27,27,0.04);
+  --shadow-md:    0 6px 16px rgba(27,27,27,0.06), 0 2px 4px rgba(27,27,27,0.04);
+  --shadow-lg:    0 16px 40px rgba(27,27,27,0.08), 0 4px 12px rgba(27,27,27,0.05);
+  --shadow-xl:    0 28px 60px rgba(27,27,27,0.10), 0 8px 20px rgba(27,27,27,0.06);
+  --shadow-accent: 0 12px 28px rgba(255,140,35,0.22);
+  --shadow-purple: 0 12px 28px rgba(127,50,206,0.22);
+
+  /* ---------- Motion ---------- */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:   120ms;
+  --dur-base:   200ms;
+  --dur-slow:   360ms;
+}
+
+/* ==========================================================================
+   Semantic element styles — quick defaults for prototyping
+   ========================================================================== */
+
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, .h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+  margin: 0;
+}
+h2, .h2 {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+}
+h3, .h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+}
+h4, .h4 {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+h5, .h5 {
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  margin: 0;
+}
+.display {
+  font-size: var(--fs-display);
+  font-weight: var(--fw-extra);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--fg-muted);
+  font-weight: var(--fw-regular);
+}
+p { margin: 0; line-height: var(--lh-relaxed); }
+small, .small { font-size: var(--fs-small); }
+.caption { font-size: var(--fs-caption); color: var(--fg-faint); }
+.overline {
+  font-size: var(--fs-overline);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+  font-weight: var(--fw-semibold);
+  color: var(--fg-muted);
+}
+code, pre, .mono { font-family: var(--font-mono); }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--dur-base) var(--ease-out);
+}
+a:hover { color: var(--accent-hover); }
